@@ -1,8 +1,9 @@
-import { Button } from "@/components/Button"
-import { ArrowRight, Download, ChevronDown } from "lucide-react"
+import { createElement } from "react"
+import { ArrowRight, Download, Sparkles } from "lucide-react"
 import { FaGithub, FaLinkedin } from "react-icons/fa"
 import { SiLeetcode } from "react-icons/si"
 import { AnimatedBorderButton } from "../components/AnimatedBorderButton"
+import { Button } from "@/components/Button"
 
 const skills = [
     "React.js",
@@ -25,14 +26,33 @@ const skills = [
 const skillsRow1 = skills.filter((_, i) => i % 2 === 0)
 const skillsRow2 = skills.filter((_, i) => i % 2 === 1)
 
+const socialLinks = [
+    {
+        label: "GitHub",
+        icon: FaGithub,
+        href: "https://github.com/UtkarshPandey13tech",
+    },
+    {
+        label: "LinkedIn",
+        icon: FaLinkedin,
+        href: "https://www.linkedin.com/in/utkarsh-pandey-865a04292",
+    },
+    {
+        label: "LeetCode",
+        icon: SiLeetcode,
+        href: "https://leetcode.com/u/Batman_1307/",
+    },
+]
+
 const SkillMarqueeRow = ({ items, reverse = false }) => (
     <div
-        className={`flex w-max animate-marquee hover:[animation-play-state:paused] ${reverse ? "animate-marquee-reverse" : ""
-            }`}
+        className={`flex w-max animate-marquee hover:[animation-play-state:paused] ${
+            reverse ? "animate-marquee-reverse" : ""
+        }`}
     >
         {[...items, ...items].map((skill, idx) => (
             <div key={`${skill}-${idx}`} className="shrink-0 px-2">
-                <span className="inline-flex items-center px-5 py-2.5 rounded-full glass text-sm font-medium text-foreground/80 hover:text-primary border border-transparent hover:border-primary/30 transition-all duration-300 hover:shadow-[0_0_20px_color-mix(in_srgb,var(--color-primary)_25%,transparent)] whitespace-nowrap">
+                <span className="inline-flex items-center whitespace-nowrap rounded-full border border-border/70 bg-surface/80 px-5 py-2.5 text-sm font-medium text-foreground/80 transition-colors duration-300 hover:border-primary/40 hover:text-primary">
                     {skill}
                 </span>
             </div>
@@ -41,127 +61,131 @@ const SkillMarqueeRow = ({ items, reverse = false }) => (
 )
 
 export const Hero = () => {
-    return <section className="relative min-h-screen flex items-center overflow-hidden">
-        {/* background */}
-        <div className="absolute inset-0">
-            <img src={`${import.meta.env.BASE_URL}hero-bg4.jpg`}
-                alt="Hero Background"
-                className="w-full h-full object-cover opacity-40" />
-            <div className="absolute inset-0 bg-linear-to-b from-background/40 via-background/80 to-background" />
-        </div>
-        {/* content hero */}
-        <div className="container mx-auto px-6 pt-32 pb-20 relative z-10">
-            <div className="grid lg:grid-cols-2 gap-12 items-center">
-                {/* left column-text content */}
-                <div className="space-y-8 ">
-                    <div className="animate-fade-in">
-                        <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass text-sm text-primary">
-                            <span className="w-2 h-2 bg-primary rounded-full animate-pulse" />
-                            B.Tech -  Computer Science Student
-                        </span>
-                    </div>
-                    {/* headline for hero section */}
-                    <div className="space-y-4">
-                        <h1 className="max-w-3xl text-5xl md:text-6xl lg:text-7xl font-bold leading-[0.98] tracking-tight animate-fade-in animation-delay-100 ">
-                            I build useful <span className="text-primary glow-text">digital products.</span><br />
-                            <span className="font-serif italic font-normal text-white">One thoughtful commit at a time.</span>
-                        </h1>
-                        <p className="text-lg text-muted-foreground max-w-lg animate-fade-in animation-delay-200 ">
-                            Hey, I am Utkarsh Pandey - a B.Tech Final Year Student,
-                            with a passion for coding and problem-solving. I am an aspiring software engineer, eager to learn and grow in the tech industry.
-                            I am dedicated to honing my skills and contributing to innovative projects.
-                        </p>
-                    </div>
-                    {/* cta section */}
-                    <div className="flex flex-wrap gap-4 animate-fade-in animation-delay-300">
-                        <Button href="/contact" size="lg" >Contact Me <ArrowRight className="w-5 h-5" />
-                        </Button>
-                        <AnimatedBorderButton
-                            href="/Utkarsh_Pandey_Resume_J.pdf" download="Utkarsh_Resume.pdf">
-                            <Download className="w-5 h-5 " />
-                            Download Resume
-                        </AnimatedBorderButton>
-                    </div>
-                    {/* Social Links */}
+    return (
+        <section className="relative isolate overflow-hidden">
+            <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -right-40 -top-32 h-[34rem] w-[34rem] rounded-full bg-primary/10 blur-[120px]"
+            />
+            <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -bottom-48 left-0 h-[28rem] w-[28rem] rounded-full bg-highlight/5 blur-[110px]"
+            />
 
-                    <div className="flex items-center gap-4 animate-fade-in animation-delay-400">
-                        <span className="text-sm text-muted-foreground ">Follow me: </span>
-                        {[
-                            { icon: FaGithub, href: 'https://github.com/UtkarshPandey13tech' },
-                            { icon: FaLinkedin, href: 'https://www.linkedin.com/in/utkarsh-pandey-865a04292' },
-                            { icon: SiLeetcode, href: 'https://leetcode.com/u/Batman_1307/' }
-                        ].map((social, idx) => {
+            <div className="container relative z-10 mx-auto px-6 pb-20 pt-32 md:pb-24 md:pt-40">
+                <div className="grid items-center gap-14 lg:grid-cols-2 lg:gap-16">
+                    <div className="mx-auto w-full max-w-xl space-y-8">
+                        <div className="animate-fade-in">
+                            <span className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/5 px-4 py-2 text-sm text-primary">
+                                <Sparkles className="h-4 w-4" aria-hidden="true" />
+                                B.Tech · Computer Science
+                            </span>
+                        </div>
 
-                            const Icon = social.icon
-                            return (
+                        <div className="space-y-5">
+                            <h1 className="max-w-2xl animate-fade-in text-5xl font-bold leading-[1.02] tracking-tight animation-delay-100 sm:text-6xl lg:text-6xl xl:text-7xl">
+                                Hi, I’m Utkarsh.
+                                <span className="mt-2 block text-primary">
+                                    I build useful digital experiences.
+                                </span>
+                            </h1>
+                            <p className="max-w-xl animate-fade-in text-lg leading-relaxed text-muted-foreground animation-delay-200 md:text-xl">
+                                A final-year computer science student who enjoys turning ideas into thoughtful, useful software. I’m growing as a full-stack developer and exploring AI/ML—one project and one problem at a time.
+                            </p>
+                        </div>
 
-                                <a
-                                    href={social.href}
-                                    key={idx}
-                                    target="_blank"
-                                    className="p-2 rounded-full glass hover:bg-primary/10 hover:text-primary transition-all duration-300">
-                                    <Icon className="w-5 h-5 " />
-                                </a>
-                            );
-                        })}
+                        <div className="flex flex-wrap gap-4 animate-fade-in animation-delay-300">
+                            <Button href="/contact" size="lg">
+                                Let’s talk <ArrowRight className="h-5 w-5" />
+                            </Button>
+                            <AnimatedBorderButton
+                                href={`${import.meta.env.BASE_URL}Utkarsh_Pandey_Resume_J.pdf`}
+                                download="Utkarsh_Resume.pdf"
+                            >
+                                <Download className="h-5 w-5" aria-hidden="true" />
+                                Download résumé
+                            </AnimatedBorderButton>
+                        </div>
 
-                    </div>
-                </div>
-
-                {/* right colun - photo */}
-                <div className="relative animate-fade-in animation-delay-300">
-                    {/* profile photo */}
-                    <div className="relative max-w-md mx-auto">
-                        <div className="ambient-orb absolute inset-0 rounded-3xl bg-linear-to-br from-primary/30 via-transparent to-primary/10 blur-2xl animate-pulse" />
-                        <div className="hero-photo-frame relative glass rounded-full p-2 glow-border">
-                            <img src={`${import.meta.env.BASE_URL}Image_utk.jpeg`} alt="Utkarsh Pandey" className="w-full aspect-square object-cover rounded-full" />
-
-                            {/* floating badge */}
-                            <div className="absolute -bottom-4 -right-4 glass rounded-xl px-4 py-3 animate-float">
-                                <div className="flex items-center gap-3">
-                                    <div className="w-3 h-3 bg-green-500 rounded-full animate-pulse" />
-                                    <span className="text-sm font-medium">Available for Work</span>
-                                </div>
-                            </div>
-                            {/* stats badge */}
-                            <div className="absolute -top-4 -left-4 glass rounded-xl px-4 py-3 animate-float animation-delay-500">
-                                <div className="text-2xl font-bold text-primary">Fresher</div>
+                        <div className="flex flex-wrap items-center gap-x-5 gap-y-3 animate-fade-in animation-delay-400">
+                            <span className="text-sm text-muted-foreground">Find me on</span>
+                            <div className="flex items-center gap-2">
+                                {socialLinks.map(({ label, icon, href }) => (
+                                    <a
+                                        key={label}
+                                        href={href}
+                                        target="_blank"
+                                        rel="noreferrer"
+                                        aria-label={`Visit my ${label} profile`}
+                                        className="rounded-full border border-border/70 bg-surface/70 p-3 text-muted-foreground transition-all duration-300 hover:border-primary/40 hover:bg-primary/10 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                                    >
+                                        {createElement(icon, { className: "h-5 w-5", "aria-hidden": true })}
+                                    </a>
+                                ))}
                             </div>
                         </div>
                     </div>
-                </div>
-            </div>
-            {/* Skills Section */}
-            <div className="mt-20 animate-fade-in animation-delay-600 space-y-6">
-                <p className="text-center">
-                    <span className="text-xs uppercase tracking-[0.2em] text-primary font-medium">
-                        Tech stack
-                    </span>
-                    <span className="block mt-2 text-2xl md:text-3xl font-bold text-foreground">
-                        Technologies I{" "}
-                        <span className="text-primary glow-text">work with</span>
-                    </span>
-                </p>
-                <div className="relative overflow-hidden py-2 space-y-3">
-                    <div className="pointer-events-none absolute inset-y-0 left-0 w-16 md:w-24 z-10 bg-linear-to-r from-background to-transparent" />
-                    <div className="pointer-events-none absolute inset-y-0 right-0 w-16 md:w-24 z-10 bg-linear-to-l from-background to-transparent" />
 
-                    <SkillMarqueeRow items={skillsRow1} />
-                    <SkillMarqueeRow items={skillsRow2} reverse />
+                    <div className="relative mx-auto w-full max-w-[25rem] animate-fade-in animation-delay-300">
+                        <div
+                            aria-hidden="true"
+                            className="ambient-orb absolute -inset-5 rounded-[2rem] bg-linear-to-br from-primary/20 via-transparent to-highlight/10 blur-2xl"
+                        />
+                        <div className="hero-photo-frame relative overflow-hidden rounded-[1.75rem] border border-white/10 bg-surface/70 p-2 shadow-2xl shadow-black/30">
+                            <img
+                                src={`${import.meta.env.BASE_URL}Image_utk.jpeg`}
+                                alt="Utkarsh Pandey"
+                                className="aspect-[4/5] w-full rounded-[1.3rem] object-cover object-center"
+                            />
+                            <div className="absolute inset-x-2 bottom-2 rounded-b-[1.3rem] bg-linear-to-t from-background/95 via-background/50 to-transparent px-6 pb-6 pt-16">
+                                <p className="text-sm font-medium text-primary">Aspiring software engineer</p>
+                                <p className="mt-1 text-2xl font-semibold tracking-tight text-white">
+                                    Curious by nature.
+                                    <br />
+                                    Builder by choice.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div className="glass-strong absolute -left-5 top-8 rounded-2xl px-4 py-3 shadow-xl sm:-left-10">
+                            <div className="flex items-center gap-3">
+                                <span className="relative flex h-3 w-3">
+                                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-50" />
+                                    <span className="relative inline-flex h-3 w-3 rounded-full bg-primary" />
+                                </span>
+                                <div>
+                                    <p className="text-sm font-semibold">Open to opportunities</p>
+                                    <p className="text-xs text-muted-foreground">Let’s build something</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div className="glass-strong absolute -bottom-5 -right-3 rounded-2xl px-4 py-3 shadow-xl sm:-right-8">
+                            <p className="text-xs uppercase tracking-[0.16em] text-muted-foreground">
+                                Currently exploring
+                            </p>
+                            <p className="mt-1 text-sm font-semibold text-primary">Full-stack · AI/ML</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div className="mt-24 space-y-6 animate-fade-in animation-delay-600">
+                    <div className="flex flex-col gap-2 text-center">
+                        <span className="text-xs font-medium uppercase tracking-[0.2em] text-primary">
+                            Tools of the trade
+                        </span>
+                        <h2 className="text-2xl font-bold tracking-tight text-foreground md:text-3xl">
+                            Technologies I work with
+                        </h2>
+                    </div>
+                    <div className="relative space-y-3 overflow-hidden py-2">
+                        <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-linear-to-r from-background to-transparent md:w-24" />
+                        <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-linear-to-l from-background to-transparent md:w-24" />
+                        <SkillMarqueeRow items={skillsRow1} />
+                        <SkillMarqueeRow items={skillsRow2} reverse />
+                    </div>
                 </div>
             </div>
-        </div>
-        <div
-            className="absolute bottom-8 left-1/2 -translate-x-1/2 
-      animate-fade-in animation-delay-800"
-        >
-            <a
-                href="/about"
-                className="flex flex-col items-center gap-2 text-muted-foreground hover:text-primary transition-colors group"
-            >
-                <span className="text-xs uppercase tracking-wider">Scroll</span>
-                <ChevronDown className="w-6 h-6 animate-bounce" />
-            </a>
-        </div>
-    </section>
-} 
+        </section>
+    )
+}

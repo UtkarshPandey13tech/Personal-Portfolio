@@ -61,7 +61,7 @@ export const Navbar = () => {
         </nav>
 {/* mobile menu */}
 {isMobileMenuOpen &&( 
-<div className="md:hidden glass-strong animate-fade-in">
+<div className="absolute inset-x-0 top-full max-h-[calc(100dvh-6rem)] overflow-y-auto overscroll-contain glass-strong animate-fade-in md:hidden">
 <div className="container mx-auto px-6 py-6 flex flex-col gap-4 ">
     {navLinks.map((link) => ( 
     <NavLink key={link.href}
