@@ -45,7 +45,7 @@ export default function About() {
 
      <div className="space-y-4  text-muted-foreground animate-fade-in animation-delay-200">
         <p className="text-lg text-muted-foreground animate-fade-in animation-delay-200">
-            I am a passionate software engineer with a strong foundation in computer science and a keen interest in creating innovative solutions. With a blend of technical skills and creative thinking, I strive to build impactful applications that solve real-world problems.
+            I am a passionate AI engineer with a strong foundation in computer science and a keen interest in creating innovative solutions. With a blend of technical skills and creative thinking, I strive to build impactful applications that solve real-world problems.
         </p>
         <p className="text-lg text-muted-foreground animate-fade-in animation-delay-200">
             When I'm not coding, you can find me exploring new technologies, contributing to open-source projects, Currently I am Learning full-stack development and AI/ML.
