@@ -84,13 +84,13 @@ export const Hero = () => {
 
                         <div className="space-y-5">
                             <h1 className="max-w-2xl animate-fade-in text-5xl font-bold leading-[1.02] tracking-tight animation-delay-100 sm:text-6xl lg:text-6xl xl:text-7xl">
-                                Hi, I’m Utkarsh.
+                                Hi, I'm Utkarsh.
                                 <span className="mt-2 block text-primary">
                                     I build useful digital experiences.
                                 </span>
                             </h1>
                             <p className="max-w-xl animate-fade-in text-lg leading-relaxed text-muted-foreground animation-delay-200 md:text-xl">
-                                A final-year computer science student who enjoys turning ideas into thoughtful, useful software. I’m growing as a full-stack developer and exploring AI/ML—one project and one problem at a time.
+                                A final-year computer science student who enjoys turning ideas into thoughtful, useful software. I'm growing as a full-stack developer and exploring AI/ML—one project and one problem at a time.
                             </p>
                         </div>
 
@@ -103,7 +103,7 @@ export const Hero = () => {
                                 download="Utkarsh_Resume.pdf"
                             >
                                 <Download className="h-5 w-5" aria-hidden="true" />
-                                Download résumé
+                                Download resume
                             </AnimatedBorderButton>
                         </div>
 
